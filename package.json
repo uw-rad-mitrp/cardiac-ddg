@@ -1,0 +1,12 @@
+{
+  "name": "petgate-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static demo site for petgate; no build step and no runtime dependencies beyond the vendored D3.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.js\"",
+    "serve": "python -m http.server --directory web 8000"
+  }
+}

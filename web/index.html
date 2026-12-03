@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image-derived PET gating</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="kicker">petgate &middot; synthetic example</p>
+    <h1>Image-derived PET gating</h1>
+    <p class="lede">Cardiac and respiratory triggers taken from the PET frames themselves, with no ECG
+      or breathing belt. Everything below is computed in your browser from 1,500 simulated 50-ms frames.</p>
+    <div class="switch" role="radiogroup" aria-label="Dataset" id="dataset-switch"></div>
+    <p class="dataset-note" id="dataset-note"></p>
+  </header>
+
+  <p class="status" id="status" role="status">Loading data&hellip;</p>
+
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <details class="panel settings" id="settings">
+    <summary>Method settings</summary>
+    <form id="settings-form">
+      <label for="smooth-mm">Gaussian smoothing, FWHM (mm)<input id="smooth-mm" name="smoothMm" type="number" step="1" min="0" max="40" value="12"></label>
+      <label for="z-lo">tICV window, lower (SD)<input id="z-lo" name="zLo" type="number" step="0.001" value="0.842"></label>
+      <label for="z-hi">tICV window, upper (SD)<input id="z-hi" name="zHi" type="number" step="0.001" value="2.326"></label>
+      <label for="n-comp">Components examined<input id="n-comp" name="nComponents" type="number" min="2" max="40" step="1" value="15"></label>
+      <label for="card-lo">Cardiac band, lower (Hz)<input id="card-lo" name="cardLo" type="number" step="0.1" min="0" value="1.0"></label>
+      <label for="card-hi">Cardiac band, upper (Hz)<input id="card-hi" name="cardHi" type="number" step="0.1" min="0" value="3.5"></label>
+      <label for="resp-lo">Respiratory band, lower (Hz)<input id="resp-lo" name="respLo" type="number" step="0.05" min="0" value="0.1"></label>
+      <label for="resp-hi">Respiratory band, upper (Hz)<input id="resp-hi" name="respHi" type="number" step="0.05" min="0" value="0.6"></label>
+      <div class="form-actions">
+        <button type="submit" id="run">Recompute</button>
+        <button type="button" id="reset" class="quiet">Restore paper values</button>
+      </div>
+    </form>
+  </details>
+
+  <section class="panel" aria-labelledby="h-frames">
+    <h2 id="h-frames"><span class="step">1</span>Screen voxels by temporal statistics</h2>
+    <p class="explain">Every frame is smoothed with a 12-mm Gaussian. Each voxel then gets tICV, its temporal
+      mean divided by its temporal standard deviation, from every fourth frame. Voxels between 0.842 and 2.326
+      standard deviations above the mean tICV are kept (outlined).</p>
+    <div class="images">
+      <figure>
+        <canvas id="frame-canvas" width="240" height="240" aria-label="One 50-ms frame"></canvas>
+        <figcaption>One 50-ms frame <span class="mono" id="frame-time"></span></figcaption>
+        <div class="player">
+          <button type="button" id="play" aria-pressed="false">Play</button>
+          <input id="frame-slider" type="range" min="0" max="1499" value="0" aria-label="Frame">
+        </div>
+      </figure>
+      <figure>
+        <canvas id="mean-canvas" width="240" height="240" aria-label="Mean of all frames"></canvas>
+        <figcaption>Mean of all frames</figcaption>
+      </figure>
+      <figure>
+        <canvas id="ticv-canvas" width="240" height="240" aria-label="tICV map with kept voxels outlined"></canvas>
+        <figcaption>tICV, <span id="kept-count"></span> voxels kept</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-spectra">
+    <h2 id="h-spectra"><span class="step">2</span>Find the cardiac and respiratory components</h2>
+    <p class="explain">The kept time courses, weighted by tICV, go through principal component analysis
+      without mean-centring. Component 1 then carries the mean image and is set aside; the next component
+      whose strongest frequency falls in each band is selected.</p>
+    <div class="legend" id="spectra-legend"></div>
+    <div class="chart" id="spectra-chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-signal">
+    <h2 id="h-signal"><span class="step">3</span>Band-pass and locate the maxima and minima</h2>
+    <p class="explain">Maxima and minima at least 0.25 s apart, forced to alternate, mark two fixed points of the
+      cycle. Which of them falls on the R wave depends on the sign of the component, which is arbitrary.</p>
+    <div class="legend" id="signal-legend"></div>
+    <div class="chart" id="cardiac-chart"></div>
+    <label class="scrub" for="window-start">Window start
+      <input id="window-start" type="range" min="0" max="63" step="1" value="20">
+      <span class="mono" id="window-label"></span>
+    </label>
+    <h3>Respiratory signal, whole acquisition</h3>
+    <div class="chart" id="resp-chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-rate">
+    <h2 id="h-rate"><span class="step">4</span>Heart rate over the acquisition</h2>
+    <p class="explain">Six-cycle running mean of 60 / cycle duration. The ECG line breaks where cycles were rejected.</p>
+    <div class="legend" id="rate-legend"></div>
+    <div class="chart" id="rate-chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-gated">
+    <h2 id="h-gated"><span class="step">5</span>Gate the frames</h2>
+    <p class="explain">ECG gating divides each R-R interval into eight equal gates, with gate 1 centred on the
+      R wave, and rejects cycles outside a fixed acceptance window. PET gating centres gate 1 on the signal
+      maximum and gate 5 on the minimum and divides the fall and the rise between them, so the two rows are
+      offset in phase.</p>
+    <div class="gate-rows" id="gate-rows"></div>
+    <h3>Dual gating: 8 cardiac &times; 4 respiratory, PET-derived signals</h3>
+    <div class="dual" id="dual-grid"></div>
+  </section>
+
+  <footer>
+    <p>Method: Randell CR, McMillan AB. <cite>Image-derived cardiac gating for <sup>13</sup>N-ammonia PET: agreement
+      with ECG gating depends on ECG quality.</cite> The data are simulated and are not patient data.
+      The Python package <span class="mono">petgate</span> reads the same files and gives the same extrema and gates.</p>
+  </footer>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

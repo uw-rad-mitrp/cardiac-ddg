@@ -1,0 +1,12 @@
+[
+ {
+  "name": "rest_clean_ecg",
+  "title": "Rest, clean ECG",
+  "description": "Steady rhythm near 66 beats/min, quiet breathing, good counts. The ECG recording keeps every R wave."
+ },
+ {
+  "name": "stress_poor_ecg",
+  "title": "Stress, poor ECG",
+  "description": "Heart rate falling from 104 to 88 beats/min, deeper and faster breathing, half the counts. The ECG recording loses runs of R waves and adds false triggers."
+ }
+]
