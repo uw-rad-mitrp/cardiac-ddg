@@ -6,6 +6,8 @@ breathing belt. This repository is a worked example of the method in
 > Randell CR, McMillan AB. *Image-derived cardiac gating for ¹³N-ammonia PET: agreement with
 > ECG gating depends on ECG quality.*
 
+Try it here now: <https://uw-rad-mitrp.github.io/cardiac/ddg>
+
 It contains two implementations that read the same synthetic data and give the same extrema and gates:
 
 | Part | Where | What it is |
@@ -84,6 +86,10 @@ Two limits of the method that the synthetic data make visible:
   for which this does not happen. `test_a_harmonic_rich_signal_is_overcounted` shows the effect.
 - **Counts.** With one-fifth of the shipped counts, noise inside the band adds extrema in the
   same way (92 maxima for 82 beats in the rest dataset).
+
+## Try it on the web now
+
+Try it here now: <https://uw-rad-mitrp.github.io/cardiac/ddg>
 
 ## Python
 
