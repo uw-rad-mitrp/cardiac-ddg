@@ -8,8 +8,7 @@
 Cardiac and respiratory gating triggers taken from PET frames themselves, with no ECG or
 breathing belt. This repository is a worked example of the method in
 
-> Randell CR, Su K-H, Spangler-Bickell M, McMillan AB. *Image-derived cardiac gating for ¹³N-ammonia PET: agreement with
-> ECG gating depends on ECG quality.*
+> Randell CR, Su K-H, Spangler-Bickell M, McMillan AB. *Data-driven dual cardiac and respiratory gating of myocardial perfusion PET.*
 
 It contains two implementations that read the same synthetic data and give the same extrema and gates:
 

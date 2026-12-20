@@ -14,7 +14,7 @@ authors:
     email: abmcmillan@wisc.edu
 preferred-citation:
   type: article
-  title: "Image-derived cardiac gating for 13N-ammonia PET: agreement with ECG gating depends on ECG quality"
+  title: "Data-driven dual cardiac and respiratory gating of myocardial perfusion PET"
   authors:
     - family-names: Randell
       given-names: Caitlin R.
