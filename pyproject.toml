@@ -7,6 +7,8 @@ name = "petgate"
 version = "0.2.0"
 description = "Image-derived cardiac and respiratory gating triggers for PET from short-frame reconstructions"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 authors = [
   { name = "Caitlin R. Randell" },
@@ -19,6 +21,7 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",
   "Typing :: Typed",
 ]
@@ -26,6 +29,11 @@ dependencies = [
   "numpy>=2.1",
   "scipy>=1.14",
 ]
+
+[project.urls]
+Homepage = "https://uw-rad-mitrp.github.io/cardiac-ddg/"
+Repository = "https://github.com/uw-rad-mitrp/cardiac-ddg"
+Issues = "https://github.com/uw-rad-mitrp/cardiac-ddg/issues"
 
 [project.scripts]
 petgate = "petgate.cli:main"

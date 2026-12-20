@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the paper below.
+title: "petgate: image-derived cardiac and respiratory gating for PET"
+type: software
+version: 0.2.0
+license: Apache-2.0
+repository-code: https://github.com/uw-rad-mitrp/cardiac-ddg
+url: https://uw-rad-mitrp.github.io/cardiac-ddg/
+authors:
+  - family-names: Randell
+    given-names: Caitlin R.
+  - family-names: McMillan
+    given-names: Alan B.
+    email: abmcmillan@wisc.edu
+preferred-citation:
+  type: article
+  title: "Image-derived cardiac gating for 13N-ammonia PET: agreement with ECG gating depends on ECG quality"
+  authors:
+    - family-names: Randell
+      given-names: Caitlin R.
+    - family-names: Su
+      given-names: Kuan-Ho
+    - family-names: Spangler-Bickell
+      given-names: Matthew
+    - family-names: McMillan
+      given-names: Alan B.
+  year: 2026
+  status: preprint

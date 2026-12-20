@@ -71,7 +71,7 @@
   <section class="panel" aria-labelledby="h-spectra">
     <h2 id="h-spectra"><span class="step">2</span>Find the cardiac and respiratory components</h2>
     <p class="explain">The kept time courses, weighted by tICV, go through principal component analysis
-      without mean-centring. Component 1 then carries the mean image and is set aside; the next component
+      without mean-centering. Component 1 then carries the mean image and is set aside; the next component
       whose strongest frequency falls in each band is selected.</p>
     <div class="legend" id="spectra-legend"></div>
     <div class="chart" id="spectra-chart"></div>
@@ -100,8 +100,8 @@
 
   <section class="panel" aria-labelledby="h-gated">
     <h2 id="h-gated"><span class="step">5</span>Gate the frames</h2>
-    <p class="explain">ECG gating divides each R-R interval into eight equal gates, with gate 1 centred on the
-      R wave, and rejects cycles outside a fixed acceptance window. PET gating centres gate 1 on the signal
+    <p class="explain">ECG gating divides each R-R interval into eight equal gates, with gate 1 centered on the
+      R wave, and rejects cycles outside a fixed acceptance window. PET gating centers gate 1 on the signal
       maximum and gate 5 on the minimum and divides the fall and the rise between them, so the two rows are
       offset in phase.</p>
     <div class="gate-rows" id="gate-rows"></div>

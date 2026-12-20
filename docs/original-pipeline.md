@@ -12,7 +12,7 @@ the scripts available to us do not show.
 | Mask | same | Circle of radius N/2 − 5 pixels, every slice | `circular_mask` |
 | Window | same | Keep mean + 0.842 SD < tICV ≤ mean + 2.326 SD, statistics over non-zero values in the mask | `select_voxels` |
 | Weighting | same | Each kept time course is multiplied by its voxel's tICV | `extract_triggers` |
-| PCA | same | Eigendecomposition of X Xᵀ, no mean-centring | `pca_scores` (SVD of X, the same components) |
+| PCA | same | Eigendecomposition of X Xᵀ, no mean-centering | `pca_scores` (SVD of X, the same components) |
 | Component | same | The second-largest component (the first is set aside) | The first is set aside; of the rest, the first whose strongest frequency is in the band, as the paper states |
 | Extrema | same | `findpeaks(±signal, 'MinPeakDistance', 5)`, then maxima and minima forced to alternate, starting with a minimum | `find_extrema` |
 | PET gates | `gateEventsLm12.m` | Eight gates per cycle built from minima and maxima as described in the README | `extrema_gates`, generalised to any even number of gates |

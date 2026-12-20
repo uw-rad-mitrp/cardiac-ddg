@@ -1,12 +1,15 @@
 # petgate
 
+[![CI](https://github.com/uw-rad-mitrp/cardiac-ddg/actions/workflows/ci.yml/badge.svg)](https://github.com/uw-rad-mitrp/cardiac-ddg/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+**Live demo: <https://uw-rad-mitrp.github.io/cardiac-ddg/>**
+
 Cardiac and respiratory gating triggers taken from PET frames themselves, with no ECG or
 breathing belt. This repository is a worked example of the method in
 
-> Randell CR, McMillan AB. *Image-derived cardiac gating for ¹³N-ammonia PET: agreement with
+> Randell CR, Su K-H, Spangler-Bickell M, McMillan AB. *Image-derived cardiac gating for ¹³N-ammonia PET: agreement with
 > ECG gating depends on ECG quality.*
-
-Try it here now: <https://uw-rad-mitrp.github.io/cardiac-ddg>
 
 It contains two implementations that read the same synthetic data and give the same extrema and gates:
 
@@ -30,7 +33,7 @@ step to the original script and says what the available scripts do not show.
    radius than the field of view), keep voxels with tICV more than 0.842 and at most 2.326
    standard deviations above the mean tICV.
 3. **Decompose.** Multiply each kept time course by its voxel's tICV and apply principal
-   component analysis without mean-centring; take the first 15 temporal components and set
+   component analysis without mean-centering; take the first 15 temporal components and set
    aside the first, which carries the mean image.
 4. **Select.** Find each remaining component's strongest frequency. The first one in
    1.0–3.5 Hz is cardiac; the first one in 0.1–0.6 Hz is respiratory.
@@ -41,7 +44,7 @@ step to the original script and says what the available scripts do not show.
    the fall and of the rise (8 cardiac gates, or 8 × 4 with respiration).
 
 ECG gating, the comparator, divides each R-R interval into eight equal gates with gate 1
-centred on the R wave and rejects cycles outside a fixed acceptance window. Heart rate is the
+centered on the R wave and rejects cycles outside a fixed acceptance window. Heart rate is the
 mean over gated cycles of 60 / cycle duration, so the ECG rate uses accepted cycles only and
 cannot fall outside the acceptance window.
 
@@ -53,11 +56,11 @@ cannot fall outside the acceptance window.
 | Sign of a component | Flipped so that its largest voxel loading is positive (PCA signs are arbitrary) |
 | Flat-topped peaks | Reported at the first sample, as MATLAB `findpeaks` does |
 
-Everything else follows the paper: the leading component of the uncentred PCA carries the
+Everything else follows the paper: the leading component of the uncentered PCA carries the
 mean image and is set aside, and of the remaining components the one with the largest
 eigenvalue whose strongest frequency lies in a band is used.
 
-The registration step of the paper (nonrigid, vendor software) is not part of this example.
+The registration step of the paper (non-rigid, vendor software) is not part of this example.
 
 ## The two datasets
 
@@ -87,18 +90,16 @@ Two limits of the method that the synthetic data make visible:
 - **Counts.** With one-fifth of the shipped counts, noise inside the band adds extrema in the
   same way (92 maxima for 82 beats in the rest dataset).
 
-## Try it on the web now
-
-Try it here now: <https://uw-rad-mitrp.github.io/cardiac-ddg>
-
 ## Python
 
 Requires Python 3.12 or newer, NumPy 2.1+ and SciPy 1.14+.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e . --group dev        # pip 25.1+; or: pip install -e . pytest ruff mypy scipy-stubs
+git clone https://github.com/uw-rad-mitrp/cardiac-ddg.git && cd cardiac-ddg
+uv sync                 # creates .venv from uv.lock, with the dev tools
 ```
+
+Without [uv](https://docs.astral.sh/uv/): `python -m venv .venv && source .venv/bin/activate && pip install -e . --group dev` (pip 25.1+).
 
 ```python
 import petgate as pg
@@ -132,14 +133,14 @@ petgate make-data               # regenerate web/data (deterministic, fixed seed
 ## Website
 
 No build step. The page uses standard ES modules and one vendored library, D3 7.9.2
-(`web/vendor/`, ISC licence), so it works offline.
+(`web/vendor/`, ISC license), so it works offline.
 
 ```bash
 python -m http.server --directory web 8000     # then open http://localhost:8000
 ```
 
 Opening `index.html` directly from disk does not work, because browsers block data loading
-from `file://` pages. Any static host works (for example GitHub Pages serving `web/`).
+from `file://` pages. The live site is this `web/` folder, deployed to GitHub Pages by `.github/workflows/pages.yml`.
 
 ## Shared data format
 
@@ -157,15 +158,21 @@ To use your own frames, write them in the same form (`petgate.save_dataset`) and
 ## Tests
 
 ```bash
-pytest          # method, gating, statistics, and that web/data matches the generator
+uv run pytest   # method, gating, statistics, and that web/data matches the generator
 npm test        # JavaScript reproduces the Python reference results (Node 22+, no packages)
-ruff check . && ruff format --check . && mypy
+uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 
 On both datasets the JavaScript implementation selects the same voxels and components and gives
 the same extrema (frame for frame) and the same number of frames in every gate as the Python one.
 
-## Not included
+## Citation
 
-No licence file and no continuous-integration workflow are included; both are choices for the
-repository owner.
+If you use this code, please cite the paper above; `CITATION.cff` has the details.
+
+## License
+
+Apache License 2.0; see `LICENSE`. The vendored D3 in `web/vendor/` is under the ISC license.
+
+The reconstruction and registration software used in the paper are proprietary and are not
+part of this repository.
