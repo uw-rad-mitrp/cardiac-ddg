@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "petgate"
 version = "0.2.0"
-description = "Image-derived cardiac and respiratory gating triggers for PET from short-frame reconstructions"
+description = "Data-driven cardiac and respiratory gating triggers for PET from short-frame reconstructions"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

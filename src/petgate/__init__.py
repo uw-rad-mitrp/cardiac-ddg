@@ -1,8 +1,8 @@
-"""petgate: image-derived cardiac and respiratory gating triggers for PET.
+"""petgate: data-driven cardiac and respiratory gating triggers for PET.
 
-The package implements the trigger-extraction method of Randell and McMillan,
-"Image-derived cardiac gating for 13N-ammonia PET: agreement with ECG gating
-depends on ECG quality", on a series of short reconstructed frames:
+The package implements the trigger-extraction method of Randell, Su,
+Spangler-Bickell and McMillan, "Data-driven dual cardiac and respiratory gating
+of myocardial perfusion PET", on a series of short reconstructed frames:
 
 1. smooth every frame and screen voxels by their temporal inverse coefficient
    of variation (tICV);
